@@ -58,7 +58,7 @@ pids=( 2245483 2245484 15540910 2245480 2245481 15672635 )
 lbls=( "DC Volts" "DC Amps" "DC Power"
        "AC Volts" "AC Amps" "AC Power" )
 
-upids=( "\!Charger HV Voltage" "\!Charger HV Current" "\!Charger HV Power"
+upids=( "!Charger HV Voltage" "!Charger HV Current" "!Charger HV Power"
         "*Charger AC Voltage"  "*Charger AC Current"  "*Charger AC Power" )
 
 maxvs=( 500.0 200.0 60.0
@@ -83,7 +83,7 @@ for id in $(seq 0 5); do
 
     pid=${pids[$id]}
     lbl=${lbls[$id]}
-    upid=${upids[$id]}
+    upid=${upids[$id]};  upid=${upid//!/\\\\!}  # escape '!'
     maxv=${maxvs[$id]}
     unit=${units[$id%3]}
 
@@ -119,7 +119,7 @@ if [[ $spec == "updated" ]]; then
 
     lbls=( "Batt % DIC" "# Charges" )
 
-    upids=( "\!Battery - Pack - State of Charge Displayed"
+    upids=( "!Battery - Pack - State of Charge Displayed"
             "*Battery - Number of Charges" )
 
     maxvs=( "100" "1e6" )
@@ -134,7 +134,7 @@ else
 
     lbls=( "Batt % DIC" )
 
-    upids=( "\!Battery Level Displayed" )
+    upids=( "!Battery Level Displayed" )
 
     maxvs=( "100" )
 
@@ -155,7 +155,7 @@ for id in $(seq 0 $((nid_soc-1))); do
 
     pid=${pids[$id]}
     lbl=${lbls[$id]}
-    upid=${upids[$id]}
+    upid=${upids[$id]};  upid=${upid//!/\\\\!}  # escape '!'
     maxv=${maxvs[$id]}
     unit=${units[$id]}
     type=${types[$id]}
