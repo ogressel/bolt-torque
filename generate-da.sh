@@ -3,6 +3,8 @@
 # ---=== TorquePro dashboard generator for Bolt EV / Ampera-e ===---
 #
 
+set -euo pipefail
+
 # --- print usage info
 
 if [[ "$#" -ne 1 ]]; then
@@ -12,7 +14,7 @@ fi
 
 # --- parse command-line parameters
 
-while [[ -n "$1" ]]; do
+while [[ -n "${1:-}" ]]; do
     case "$1" in
 
         "--original")
@@ -29,8 +31,24 @@ while [[ -n "$1" ]]; do
             echo "$0: unknown paramter \`$1' --> exiting."
             exit -1
     esac
-    shift
 done
+
+# --- work in the script's own folder, where the templates live
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+# --- check that all input files exist before writing any output
+
+missing=0
+for f in template-power.dash template-soc.dash template-temperature.dash \
+         template-heater.dash template-pump.dash template-cell-voltage.dash \
+         "pidlist-temperature-$spec.csv"; do
+    if [[ ! -r "$f" ]]; then
+        echo "$0: missing input file \`$f' in $(pwd)" >&2
+        missing=1
+    fi
+done
+(( missing == 0 )) || exit 1
 
 # --- switching mechanism for template files
 
