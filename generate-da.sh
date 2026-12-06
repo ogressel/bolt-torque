@@ -64,7 +64,7 @@ upids=( "\!Charger HV Voltage" "\!Charger HV Current" "\!Charger HV Power"
 maxvs=( 500.0 200.0 60.0
         500.0 40.0 8.0 )
 
-units=( "V", "A", "kW" )
+units=( "V" "A" "kW" )
 
 if [[ $spec == "updated" ]]; then  # account for name changes
     upids[0]=${upids[0]/!/*}
