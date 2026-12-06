@@ -17,13 +17,13 @@ pid0=2245483
 pidUUIDa0=
 scale0=1.0
 type0=7
-unit0=V,
+unit0=V
 userPid0=*Charger - HV Voltage
 userPidKey0=*Charger - HV Voltage/0
 x0=-2068
 y0=96
 #
-# --- PID 2245484 --- !Charger - HV Current ---
+# --- PID 2245484 --- \!Charger - HV Current ---
 #
 class1=org.prowl.torque.widgets.HalfDial
 displayScale1=1.0
@@ -41,9 +41,9 @@ pid1=2245484
 pidUUIDa1=
 scale1=1.0
 type1=7
-unit1=A,
-userPid1=!Charger - HV Current
-userPidKey1=!Charger - HV Current/0
+unit1=A
+userPid1=\!Charger - HV Current
+userPidKey1=\!Charger - HV Current/0
 x1=-2068
 y1=544
 #
@@ -89,7 +89,7 @@ pid3=2245480
 pidUUIDa3=
 scale3=1.0
 type3=7
-unit3=V,
+unit3=V
 userPid3=*Charger - AC Voltage
 userPidKey3=*Charger - AC Voltage/0
 x3=-1620
@@ -113,7 +113,7 @@ pid4=2245481
 pidUUIDa4=
 scale4=1.0
 type4=7
-unit4=A,
+unit4=A
 userPid4=*Charger - AC Current
 userPidKey4=*Charger - AC Current/0
 x4=-1620
@@ -143,7 +143,7 @@ userPidKey5=*Charger - AC Power/0
 x5=-1620
 y5=992
 #
-# --- PID 2261812 --- !Battery - Pack - State of Charge Displayed ---
+# --- PID 2261812 --- \!Battery - Pack - State of Charge Displayed ---
 #
 class6=org.prowl.torque.widgets.BarMeter
 displayScale6=1.0
@@ -161,8 +161,8 @@ pid6=2261812
 scale6=1.0
 type6=7
 unit6=%
-userPid6=!Battery - Pack - State of Charge Displayed
-userPidKey6=!Battery - Pack - State of Charge Displayed/0
+userPid6=\!Battery - Pack - State of Charge Displayed
+userPidKey6=\!Battery - Pack - State of Charge Displayed/0
 x6=-2068
 y6=1728
 #
